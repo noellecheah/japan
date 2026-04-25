@@ -1,295 +1,311 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
 <head>
-<meta charset="UTF-8"/>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Japan Trip</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',sans-serif;background:#ffe8f2;min-height:100vh;color:#5a0a2e;overflow-x:hidden}
-.bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:flex-start}
-.hk{width:100px;height:100px;opacity:0.32;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.hk img{width:82px;height:82px;object-fit:contain}
-.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:16px}
-.card{background:rgba(255,245,250,0.92);border-radius:18px;padding:12px 16px;margin-bottom:10px;border:1.5px solid #ffd6e8;box-shadow:0 2px 14px rgba(240,100,160,0.12)}
-input,select{background:rgba(255,255,255,0.75);border:1.5px solid #ffb7d5;border-radius:10px;padding:8px 12px;color:#8b1a4a;font-size:14px;outline:none;width:100%}
-.btn{background:linear-gradient(135deg,#e8437a,#f06292);border:none;border-radius:20px;color:#fff;font-weight:900;font-size:14px;cursor:pointer;padding:11px;width:100%}
-.btn:disabled{opacity:0.6;cursor:not-allowed}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tab{flex:1;padding:9px 0;border-radius:20px;border:2px solid #ffd0e8;cursor:pointer;font-weight:700;font-size:12px;background:rgba(255,255,255,0.75);color:#c0507a}
-.tab.active{background:linear-gradient(135deg,#e8437a,#f06292);color:#fff;border-color:#e8437a}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.full{grid-column:1/-1}
-.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
-.tc{background:rgba(255,255,255,0.82);border-radius:14px;padding:9px 4px;text-align:center;border:1.5px solid #ffd0e8}
-.tl{color:#c0507a;font-size:9px;font-weight:700;margin-bottom:2px}
-.tv{font-weight:900;font-size:12px;color:#e8437a}
-.exp{display:flex;align-items:center;gap:8px}
-.stbtn{width:30px;height:30px;border-radius:50%;border:2px solid #ffb7d5;background:rgba(255,255,255,0.7);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.stbtn.done{border-color:#16a34a;background:#dcfce7}
-.delbtn{background:rgba(240,100,150,0.15);border:none;color:#e8437a;cursor:pointer;font-size:13px;border-radius:8px;padding:3px 7px;flex-shrink:0}
-.bar-bg{background:rgba(255,180,210,0.3);border-radius:6px;height:7px;margin:4px 0}
-.bar{height:7px;border-radius:6px;background:linear-gradient(90deg,#e8437a,#f06292)}
-.sync{text-align:center;font-size:12px;font-weight:700;padding:6px 12px;background:rgba(255,255,255,0.7);border-radius:20px;border:1.5px solid #ffd0e8;margin-bottom:12px}
-h1{font-size:30px;font-weight:900;color:#e8437a;letter-spacing:-1px;text-align:center;text-shadow:0 2px 8px rgba(232,67,122,0.25)}
-.sub{color:#c0507a;font-size:13px;text-align:center;font-style:italic;margin-bottom:20px}
-.empty{text-align:center;color:#c090b0;padding:30px;font-size:14px}
-.srow{display:flex;align-items:center;gap:12px}
-.dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;flex-shrink:0}
-select option{background:#fff3f9}
-</style>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
 </head>
 <body>
-<div class="bg" id="bg"></div>
-<div class="wrap">
-  <h1>&#127872; Japan Trip &#127872;</h1>
-  <div class="sub">Noelle &middot; Min Yee &middot; Jaime</div>
-  <div class="sync" id="sync">Connecting...</div>
-
-  <div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-    <span style="color:#c0507a;font-size:13px;font-weight:700">Exchange Rate</span>
-    <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.85);border-radius:10px;padding:4px 12px;border:1.5px solid #ffb7d5">
-      <span style="color:#e8437a;font-weight:900">S$1 =</span>
-      <input id="rateIn" type="number" value="112" style="width:55px;border:none;background:transparent;color:#e8437a;font-weight:900;font-size:15px;text-align:center" onchange="saveRate()"/>
-      <span style="color:#e8437a;font-weight:900">Y</span>
-    </div>
-  </div>
-
-  <div class="totals">
-    <div class="tc"><div class="tl">Total</div><div class="tv" id="tSGD">S$0.00</div></div>
-    <div class="tc"><div class="tl">In JPY</div><div class="tv" id="tJPY">Y0</div></div>
-    <div class="tc"><div class="tl">Unpaid</div><div class="tv" id="tUnpaid">S$0.00</div></div>
-    <div class="tc"><div class="tl">Per Head</div><div class="tv" id="tPer">S$0.00</div></div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('expenses',this)">Expenses</button>
-    <button class="tab" onclick="switchTab('settle',this)">Settle Up</button>
-    <button class="tab" onclick="switchTab('breakdown',this)">Stats</button>
-  </div>
-
-  <div id="tab-expenses">
-    <div class="card">
-      <div style="font-weight:900;margin-bottom:12px;color:#e8437a;font-size:15px">Add Expense</div>
-      <div class="grid2">
-        <input class="full" id="fDesc" placeholder="Description"/>
-        <input id="fAmt" type="number" placeholder="Amount"/>
-        <select id="fCur"><option>JPY</option><option>SGD</option></select>
-        <select id="fPaid" onchange="updateSplit()"><option>Noelle</option><option>Min Yee</option><option>Jaime</option></select>
-        <select id="fSplit" class="full"></select>
-        <select id="fCat" class="full">
-          <option>Food</option><option>Transport</option><option>Accommodation</option>
-          <option>Activities</option><option>Shopping</option><option>Misc</option>
-        </select>
-      </div>
-      <button class="btn" id="addBtn" onclick="addExpense()">+ Add Expense</button>
-    </div>
-    <div id="exp-list"></div>
-  </div>
-
-  <div id="tab-settle" style="display:none">
-    <div class="card" style="background:rgba(255,235,245,0.95);font-size:12px;color:#c0507a;font-weight:700;margin-bottom:14px">
-      Only unpaid expenses are included. Tap the circle button to mark settled.
-    </div>
-    <div id="bal-list"></div>
-    <div style="font-weight:900;margin:16px 0 10px;color:#e8437a;font-size:15px">Who Pays Who</div>
-    <div id="txn-list"></div>
-  </div>
-
-  <div id="tab-breakdown" style="display:none">
-    <div style="font-weight:900;margin-bottom:10px;color:#e8437a;font-size:15px">By Category</div>
-    <div id="cat-list"></div>
-    <div style="font-weight:900;margin:16px 0 10px;color:#e8437a;font-size:15px">By Person Paid</div>
-    <div id="per-list"></div>
-  </div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script>
-firebase.initializeApp({
-  apiKey: "AIzaSyB3bAR-aUs5U_p6NkYGcBYSs0b6NK__vdw",
-  authDomain: "japantrip-74fd2.firebaseapp.com",
-  databaseURL: "https://japantrip-74fd2-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "japantrip-74fd2",
-  storageBucket: "japantrip-74fd2.firebasestorage.app",
-  messagingSenderId: "90942716100",
-  appId: "1:90942716100:web:1d05ae79e50e472087b191"
-});
-
-var db = firebase.database().ref("japan-trip");
-var MEMBERS = ["Noelle","Min Yee","Jaime"];
-var COLORS = {Noelle:"#e8437a","Min Yee":"#f06292",Jaime:"#c2185b"};
-var HK = "https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG41.png";
-var expenses = [], rate = 112, saving = false;
-
-// BG kitties
-var bg = document.getElementById("bg");
-for(var i=0;i<80;i++){
-  var d=document.createElement("div"); d.className="hk";
-  d.style.transform="rotate("+(((i%5)-2)*8)+"deg)";
-  var img=document.createElement("img"); img.src=HK; img.alt="";
-  img.onerror=function(){this.parentNode.remove();}; d.appendChild(img); bg.appendChild(d);
-}
-
-// Live sync
-db.on("value", function(snap){
-  var data=snap.val()||{};
-  expenses=data.expenses||[];
-  rate=data.rate||112;
-  document.getElementById("rateIn").value=rate;
-  render();
-  setSyncStatus("Live - synced across all devices","#16a34a");
-}, function(){
-  setSyncStatus("Connection error - check internet","#dc2626");
-});
-
-function setSyncStatus(msg,color){
-  var el=document.getElementById("sync");
-  el.textContent=msg; el.style.color=color||"#c0507a";
-}
-
-function saveAll(){
-  saving=true;
-  document.getElementById("addBtn").disabled=true;
-  setSyncStatus("Saving...","#c0507a");
-  db.set({expenses:expenses,rate:rate})
-    .then(function(){setSyncStatus("Live - synced across all devices","#16a34a");})
-    .catch(function(){setSyncStatus("Save failed - try again","#dc2626");})
-    .finally(function(){saving=false;document.getElementById("addBtn").disabled=false;});
-}
-
-window.saveRate=function(){ var v=parseFloat(document.getElementById("rateIn").value); if(!isNaN(v)&&v>0){rate=v;saveAll();} };
-
-window.updateSplit=function(){
-  var payer=document.getElementById("fPaid").value;
-  var sel=document.getElementById("fSplit");
-  sel.innerHTML='<option value="all">Split all 3</option>';
-  MEMBERS.filter(function(m){return m!==payer;}).forEach(function(m){
-    var o=document.createElement("option"); o.value=m; o.textContent=payer+" & "+m; sel.appendChild(o);
-  });
-};
-updateSplit();
-
-window.switchTab=function(name,btn){
-  ["expenses","settle","breakdown"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===name?"block":"none";});
-  document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");}); btn.classList.add("active");
-};
-
-window.addExpense=function(){
-  var desc=document.getElementById("fDesc").value.trim();
-  var amt=parseFloat(document.getElementById("fAmt").value);
-  if(!desc||isNaN(amt)||amt<=0) return;
-  expenses.push({id:Date.now(),desc:desc,amount:amt,
-    currency:document.getElementById("fCur").value,
-    paidBy:document.getElementById("fPaid").value,
-    splitWith:document.getElementById("fSplit").value,
-    category:document.getElementById("fCat").value,
-    settled:false});
-  saveAll();
-  document.getElementById("fDesc").value="";
-  document.getElementById("fAmt").value="";
-};
-
-window.toggleSettled=function(id){ var e=expenses.find(function(x){return x.id===id;}); if(e){e.settled=!e.settled;saveAll();} };
-window.delExp=function(id){ expenses=expenses.filter(function(x){return x.id!==id;}); saveAll(); };
-
-function fmtS(n){return "S$"+n.toFixed(2);}
-function fmtJ(n){return "Y"+Math.round(n).toLocaleString();}
-function toSGD(a,c){return c==="SGD"?a:a/rate;}
-function toJPY(a,c){return c==="JPY"?a:a*rate;}
-
-function render(){
-  var totalSGD=expenses.reduce(function(s,e){return s+toSGD(e.amount,e.currency);},0);
-  var totalJPY=expenses.reduce(function(s,e){return s+toJPY(e.amount,e.currency);},0);
-  var unsettled=expenses.filter(function(e){return !e.settled;});
-  var unSGD=unsettled.reduce(function(s,e){return s+toSGD(e.amount,e.currency);},0);
-  document.getElementById("tSGD").textContent=fmtS(totalSGD);
-  document.getElementById("tJPY").textContent=fmtJ(totalJPY);
-  document.getElementById("tUnpaid").textContent=fmtS(unSGD);
-  document.getElementById("tPer").textContent=fmtS(totalSGD/3);
-
-  var el=document.getElementById("exp-list");
-  if(!expenses.length){el.innerHTML='<div class="empty">No expenses yet!<br><small>Add one above</small></div>';}
-  else{
-    el.innerHTML=expenses.map(function(e){
-      var sgd=toSGD(e.amount,e.currency),n=e.splitWith==="all"?3:2;
-      var sl=e.splitWith==="all"?"Split 3 ways":"Split with "+e.splitWith;
-      var da=e.currency==="JPY"?fmtJ(e.amount):fmtS(e.amount);
-      return '<div class="card" style="opacity:'+(e.settled?0.6:1)+'"><div class="exp">'+
-        '<button class="stbtn '+(e.settled?"done":"") +'" onclick="toggleSettled('+e.id+')">'+(e.settled?"PAID":"UNPAID")+'</button>'+
-        '<div style="flex:1;min-width:0">'+
-        '<div style="font-weight:700;font-size:14px;color:'+(e.settled?"#999":"#5a0a2e")+';text-decoration:'+(e.settled?"line-through":"none")+'">'+e.desc+'</div>'+
-        '<div style="font-size:11px;color:#c0507a">'+e.category+' - <span style="color:'+COLORS[e.paidBy]+';font-weight:700">'+e.paidBy+'</span> paid - '+sl+(e.settled?' <span style="font-size:10px;font-weight:700;color:#16a34a">SETTLED</span>':'')+'</div>'+
-        '<div style="font-size:11px;color:#d090b0">'+da+' divided by '+n+' = '+fmtS(sgd/n)+' each</div>'+
-        '</div>'+
-        '<div style="font-weight:900;color:'+(e.settled?"#bbb":"#e8437a")+';font-size:14px;white-space:nowrap">'+da+'</div>'+
-        '<button class="delbtn" onclick="delExp('+e.id+')">X</button>'+
-        '</div></div>';
-    }).join("");
-  }
-
-  var bal={};
-  MEMBERS.forEach(function(m){bal[m]=0;});
-  unsettled.forEach(function(e){
-    var sgd=toSGD(e.amount,e.currency);
-    if(e.splitWith==="all"){var sh=sgd/3;MEMBERS.forEach(function(m){bal[m]+=m===e.paidBy?sgd-sh:-sh;});}
-    else{bal[e.paidBy]+=sgd/2;bal[e.splitWith]-=sgd/2;}
-  });
-
-  document.getElementById("bal-list").innerHTML=MEMBERS.map(function(m){
-    return '<div class="card srow">'+
-      '<div class="dot" style="background:'+COLORS[m]+'"></div>'+
-      '<div style="flex:1;font-weight:700;color:#5a0a2e">'+m+'</div>'+
-      '<div style="font-weight:900;font-size:16px;color:'+(bal[m]>=0?"#16a34a":"#dc2626")+'">'+(bal[m]>=0?"+":"")+fmtS(bal[m])+'</div>'+
-      '<div style="font-size:11px;color:#c0507a">'+(bal[m]>=0?"gets back":"owes")+'</div>'+
-      '</div>';
-  }).join("");
-
-  var b2=Object.assign({},bal),txns=[];
-  for(var i=0;i<10;i++){
-    var mC=Object.entries(b2).sort(function(a,b){return b[1]-a[1];})[0];
-    var mD=Object.entries(b2).sort(function(a,b){return a[1]-b[1];})[0];
-    if(Math.abs(mC[1])<0.01||Math.abs(mD[1])<0.01) break;
-    var a=Math.min(mC[1],-mD[1]); if(a<0.01) break;
-    txns.push({from:mD[0],to:mC[0],sgd:a}); b2[mC[0]]-=a; b2[mD[0]]+=a;
-  }
-  document.getElementById("txn-list").innerHTML=txns.length===0?'<div class="empty">All settled up!</div>'
-    :txns.map(function(t){
-      return '<div class="card">'+
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+
-        '<span style="font-weight:900;color:'+COLORS[t.from]+'">'+t.from+'</span>'+
-        '<span style="color:#c0507a;font-size:13px">pays</span>'+
-        '<span style="font-weight:900;color:'+COLORS[t.to]+'">'+t.to+'</span>'+
-        '</div>'+
-        '<div style="margin-top:6px;display:flex;gap:12px;align-items:center">'+
-        '<span style="font-weight:900;font-size:20px;color:#e8437a">'+fmtS(t.sgd)+'</span>'+
-        '<span style="color:#c0507a;font-size:13px">= '+fmtJ(t.sgd*rate)+'</span>'+
-        '</div></div>';
-    }).join("");
-
-  var byC={};
-  expenses.forEach(function(e){byC[e.category]=(byC[e.category]||0)+toSGD(e.amount,e.currency);});
-  document.getElementById("cat-list").innerHTML=Object.entries(byC).length===0?'<div class="empty">No expenses yet!</div>'
-    :Object.entries(byC).sort(function(a,b){return b[1]-a[1];}).map(function(entry){
-      var cat=entry[0],sgd=entry[1];
-      return '<div class="card">'+
-        '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:700">'+cat+'</span><span style="font-weight:900;color:#e8437a">'+fmtS(sgd)+'</span></div>'+
-        '<div class="bar-bg"><div class="bar" style="width:'+(totalSGD?sgd/totalSGD*100:0)+'%"></div></div>'+
-        '<div style="font-size:11px;color:#c0507a;margin-top:4px">'+(totalSGD?(sgd/totalSGD*100).toFixed(1):0)+'% - '+fmtJ(sgd*rate)+'</div>'+
-        '</div>';
-    }).join("");
-
-  document.getElementById("per-list").innerHTML=MEMBERS.map(function(m){
-    var paid=expenses.filter(function(e){return e.paidBy===m;}).reduce(function(s,e){return s+toSGD(e.amount,e.currency);},0);
-    return '<div class="card">'+
-      '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:700;color:'+COLORS[m]+'">'+m+'</span><span style="font-weight:900;color:#e8437a">'+fmtS(paid)+'</span></div>'+
-      '<div class="bar-bg"><div class="bar" style="width:'+(totalSGD?paid/totalSGD*100:0)+'%;background:'+COLORS[m]+'"></div></div>'+
-      '<div style="font-size:11px;color:#c0507a;margin-top:4px">'+(totalSGD?(paid/totalSGD*100).toFixed(1):0)+'% of total</div>'+
-      '</div>';
-  }).join("");
-}
-</script>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"/&gt;</p>
+<p class="p1">&lt;meta http-equiv="Content-Type" content="text/html; charset=utf-8"/&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;</p>
+<p class="p1">&lt;title&gt;Japan Trip&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*{box-sizing:border-box;margin:0;padding:0}</p>
+<p class="p1">body{font-family:'Segoe UI',sans-serif;background:#ffe8f2;min-height:100vh;color:#5a0a2e;overflow-x:hidden}</p>
+<p class="p1">.bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:flex-start}</p>
+<p class="p1">.hk{width:100px;height:100px;opacity:0.32;display:flex;align-items:center;justify-content:center;flex-shrink:0}</p>
+<p class="p1">.hk img{width:82px;height:82px;object-fit:contain}</p>
+<p class="p1">.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:16px}</p>
+<p class="p1">.card{background:rgba(255,245,250,0.92);border-radius:18px;padding:12px 16px;margin-bottom:10px;border:1.5px solid #ffd6e8;box-shadow:0 2px 14px rgba(240,100,160,0.12)}</p>
+<p class="p1">input,select{background:rgba(255,255,255,0.75);border:1.5px solid #ffb7d5;border-radius:10px;padding:8px 12px;color:#8b1a4a;font-size:14px;outline:none;width:100%}</p>
+<p class="p1">.btn{background:linear-gradient(135deg,#e8437a,#f06292);border:none;border-radius:20px;color:#fff;font-weight:900;font-size:14px;cursor:pointer;padding:11px;width:100%}</p>
+<p class="p1">.btn:disabled{opacity:0.6;cursor:not-allowed}</p>
+<p class="p1">.tabs{display:flex;gap:6px;margin-bottom:14px}</p>
+<p class="p1">.tab{flex:1;padding:9px 0;border-radius:20px;border:2px solid #ffd0e8;cursor:pointer;font-weight:700;font-size:12px;background:rgba(255,255,255,0.75);color:#c0507a}</p>
+<p class="p1">.tab.active{background:linear-gradient(135deg,#e8437a,#f06292);color:#fff;border-color:#e8437a}</p>
+<p class="p1">.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}</p>
+<p class="p1">.full{grid-column:1/-1}</p>
+<p class="p1">.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}</p>
+<p class="p1">.tc{background:rgba(255,255,255,0.82);border-radius:14px;padding:9px 4px;text-align:center;border:1.5px solid #ffd0e8}</p>
+<p class="p1">.tl{color:#c0507a;font-size:9px;font-weight:700;margin-bottom:2px}</p>
+<p class="p1">.tv{font-weight:900;font-size:12px;color:#e8437a}</p>
+<p class="p1">.exp{display:flex;align-items:center;gap:8px}</p>
+<p class="p1">.stbtn{width:30px;height:30px;border-radius:50%;border:2px solid #ffb7d5;background:rgba(255,255,255,0.7);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}</p>
+<p class="p1">.stbtn.done{border-color:#16a34a;background:#dcfce7}</p>
+<p class="p1">.delbtn{background:rgba(240,100,150,0.15);border:none;color:#e8437a;cursor:pointer;font-size:13px;border-radius:8px;padding:3px 7px;flex-shrink:0}</p>
+<p class="p1">.bar-bg{background:rgba(255,180,210,0.3);border-radius:6px;height:7px;margin:4px 0}</p>
+<p class="p1">.bar{height:7px;border-radius:6px;background:linear-gradient(90deg,#e8437a,#f06292)}</p>
+<p class="p1">.sync{text-align:center;font-size:12px;font-weight:700;padding:6px 12px;background:rgba(255,255,255,0.7);border-radius:20px;border:1.5px solid #ffd0e8;margin-bottom:12px}</p>
+<p class="p1">h1{font-size:30px;font-weight:900;color:#e8437a;letter-spacing:-1px;text-align:center;text-shadow:0 2px 8px rgba(232,67,122,0.25)}</p>
+<p class="p1">.sub{color:#c0507a;font-size:13px;text-align:center;font-style:italic;margin-bottom:20px}</p>
+<p class="p1">.empty{text-align:center;color:#c090b0;padding:30px;font-size:14px}</p>
+<p class="p1">.srow{display:flex;align-items:center;gap:12px}</p>
+<p class="p1">.dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;flex-shrink:0}</p>
+<p class="p1">select option{background:#fff3f9}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="bg" id="bg"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;&amp;#127872; Japan Trip &amp;#127872;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="sub"&gt;Noelle &amp;middot; Min Yee &amp;middot; Jaime&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="sync" id="sync"&gt;Connecting...&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span style="color:#c0507a;font-size:13px;font-weight:700"&gt;Exchange Rate&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.85);border-radius:10px;padding:4px 12px;border:1.5px solid #ffb7d5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span style="color:#e8437a;font-weight:900"&gt;S$1 =&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="rateIn" type="number" value="112" style="width:55px;border:none;background:transparent;color:#e8437a;font-weight:900;font-size:15px;text-align:center" onchange="saveRate()"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span style="color:#e8437a;font-weight:900"&gt;Y&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="totals"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tc"&gt;&lt;div class="tl"&gt;Total&lt;/div&gt;&lt;div class="tv" id="tSGD"&gt;S$0.00&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tc"&gt;&lt;div class="tl"&gt;In JPY&lt;/div&gt;&lt;div class="tv" id="tJPY"&gt;Y0&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tc"&gt;&lt;div class="tl"&gt;Unpaid&lt;/div&gt;&lt;div class="tv" id="tUnpaid"&gt;S$0.00&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tc"&gt;&lt;div class="tl"&gt;Per Head&lt;/div&gt;&lt;div class="tv" id="tPer"&gt;S$0.00&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="tab active" onclick="switchTab('expenses',this)"&gt;Expenses&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="tab" onclick="switchTab('settle',this)"&gt;Settle Up&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="tab" onclick="switchTab('breakdown',this)"&gt;Stats&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="tab-expenses"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="font-weight:900;margin-bottom:12px;color:#e8437a;font-size:15px"&gt;Add Expense&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input class="full" id="fDesc" placeholder="Description"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="fAmt" type="number" placeholder="Amount"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="fCur"&gt;&lt;option&gt;JPY&lt;/option&gt;&lt;option&gt;SGD&lt;/option&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="fPaid" onchange="updateSplit()"&gt;&lt;option&gt;Noelle&lt;/option&gt;&lt;option&gt;Min Yee&lt;/option&gt;&lt;option&gt;Jaime&lt;/option&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="fSplit" class="full"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="fCat" class="full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option&gt;Food&lt;/option&gt;&lt;option&gt;Transport&lt;/option&gt;&lt;option&gt;Accommodation&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option&gt;Activities&lt;/option&gt;&lt;option&gt;Shopping&lt;/option&gt;&lt;option&gt;Misc&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn" id="addBtn" onclick="addExpense()"&gt;+ Add Expense&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="exp-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="tab-settle" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card" style="background:rgba(255,235,245,0.95);font-size:12px;color:#c0507a;font-weight:700;margin-bottom:14px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Only unpaid expenses are included. Tap the circle button to mark settled.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="bal-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="font-weight:900;margin:16px 0 10px;color:#e8437a;font-size:15px"&gt;Who Pays Who&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="txn-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="tab-breakdown" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="font-weight:900;margin-bottom:10px;color:#e8437a;font-size:15px"&gt;By Category&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="cat-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="font-weight:900;margin:16px 0 10px;color:#e8437a;font-size:15px"&gt;By Person Paid&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="per-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">firebase.initializeApp({</p>
+<p class="p1"><span class="Apple-converted-space">  </span>apiKey: "AIzaSyB3bAR-aUs5U_p6NkYGcBYSs0b6NK__vdw",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>authDomain: "japantrip-74fd2.firebaseapp.com",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>databaseURL: "https://japantrip-74fd2-default-rtdb.asia-southeast1.firebasedatabase.app",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>projectId: "japantrip-74fd2",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>storageBucket: "japantrip-74fd2.firebasestorage.app",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>messagingSenderId: "90942716100",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>appId: "1:90942716100:web:1d05ae79e50e472087b191"</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">var db = firebase.database().ref("japan-trip");</p>
+<p class="p1">var MEMBERS = ["Noelle","Min Yee","Jaime"];</p>
+<p class="p1">var COLORS = {Noelle:"#e8437a","Min Yee":"#f06292",Jaime:"#c2185b"};</p>
+<p class="p1">var HK = "https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG41.png";</p>
+<p class="p1">var expenses = [], rate = 112, saving = false;</p>
+<p class="p2"><br></p>
+<p class="p1">// BG kitties</p>
+<p class="p1">var bg = document.getElementById("bg");</p>
+<p class="p1">for(var i=0;i&lt;80;i++){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var d=document.createElement("div"); d.className="hk";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.style.transform="rotate("+(((i%5)-2)*8)+"deg)";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var img=document.createElement("img"); img.src=HK; img.alt="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.onerror=function(){this.parentNode.remove();}; d.appendChild(img); bg.appendChild(d);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Live sync</p>
+<p class="p1">db.on("value", function(snap){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var data=snap.val()||{};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>expenses=data.expenses||[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rate=data.rate||112;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("rateIn").value=rate;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setSyncStatus("Live - synced across all devices","#16a34a");</p>
+<p class="p1">}, function(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setSyncStatus("Connection error - check internet","#dc2626");</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">function setSyncStatus(msg,color){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var el=document.getElementById("sync");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.textContent=msg; el.style.color=color||"#c0507a";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function saveAll(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saving=true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("addBtn").disabled=true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setSyncStatus("Saving...","#c0507a");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>db.set({expenses:expenses,rate:rate})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.then(function(){setSyncStatus("Live - synced across all devices","#16a34a");})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.catch(function(){setSyncStatus("Save failed - try again","#dc2626");})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.finally(function(){saving=false;document.getElementById("addBtn").disabled=false;});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.saveRate=function(){ var v=parseFloat(document.getElementById("rateIn").value); if(!isNaN(v)&amp;&amp;v&gt;0){rate=v;saveAll();} };</p>
+<p class="p2"><br></p>
+<p class="p1">window.updateSplit=function(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var payer=document.getElementById("fPaid").value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var sel=document.getElementById("fSplit");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sel.innerHTML='&lt;option value="all"&gt;Split all 3&lt;/option&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>MEMBERS.filter(function(m){return m!==payer;}).forEach(function(m){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var o=document.createElement("option"); o.value=m; o.textContent=payer+" &amp; "+m; sel.appendChild(o);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">};</p>
+<p class="p1">updateSplit();</p>
+<p class="p2"><br></p>
+<p class="p1">window.switchTab=function(name,btn){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["expenses","settle","breakdown"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===name?"block":"none";});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");}); btn.classList.add("active");</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.addExpense=function(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var desc=document.getElementById("fDesc").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var amt=parseFloat(document.getElementById("fAmt").value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!desc||isNaN(amt)||amt&lt;=0) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>expenses.push({id:Date.now(),desc:desc,amount:amt,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currency:document.getElementById("fCur").value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>paidBy:document.getElementById("fPaid").value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>splitWith:document.getElementById("fSplit").value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>category:document.getElementById("fCat").value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>settled:false});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveAll();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("fDesc").value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("fAmt").value="";</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.toggleSettled=function(id){ var e=expenses.find(function(x){return x.id===id;}); if(e){e.settled=!e.settled;saveAll();} };</p>
+<p class="p1">window.delExp=function(id){ expenses=expenses.filter(function(x){return x.id!==id;}); saveAll(); };</p>
+<p class="p2"><br></p>
+<p class="p1">function fmtS(n){return "S$"+n.toFixed(2);}</p>
+<p class="p1">function fmtJ(n){return "Y"+Math.round(n).toLocaleString();}</p>
+<p class="p1">function toSGD(a,c){return c==="SGD"?a:a/rate;}</p>
+<p class="p1">function toJPY(a,c){return c==="JPY"?a:a*rate;}</p>
+<p class="p2"><br></p>
+<p class="p1">function render(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var totalSGD=expenses.reduce(function(s,e){return s+toSGD(e.amount,e.currency);},0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var totalJPY=expenses.reduce(function(s,e){return s+toJPY(e.amount,e.currency);},0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var unsettled=expenses.filter(function(e){return !e.settled;});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>var unSGD=unsettled.reduce(function(s,e){return s+toSGD(e.amount,e.currency);},0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tSGD").textContent=fmtS(totalSGD);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tJPY").textContent=fmtJ(totalJPY);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tUnpaid").textContent=fmtS(unSGD);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tPer").textContent=fmtS(totalSGD/3);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>var el=document.getElementById("exp-list");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!expenses.length){el.innerHTML='&lt;div class="empty"&gt;No expenses yet!&lt;br&gt;&lt;small&gt;Add one above&lt;/small&gt;&lt;/div&gt;';}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.innerHTML=expenses.map(function(e){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var sgd=toSGD(e.amount,e.currency),n=e.splitWith==="all"?3:2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var sl=e.splitWith==="all"?"Split 3 ways":"Split with "+e.splitWith;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var da=e.currency==="JPY"?fmtJ(e.amount):fmtS(e.amount);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return '&lt;div class="card" style="opacity:'+(e.settled?0.6:1)+'"&gt;&lt;div class="exp"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;button class="stbtn '+(e.settled?"done":"") +'" onclick="toggleSettled('+e.id+')"&gt;'+(e.settled?"PAID":"UNPAID")+'&lt;/button&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="flex:1;min-width:0"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="font-weight:700;font-size:14px;color:'+(e.settled?"#999":"#5a0a2e")+';text-decoration:'+(e.settled?"line-through":"none")+'"&gt;'+e.desc+'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="font-size:11px;color:#c0507a"&gt;'+e.category+' - &lt;span style="color:'+COLORS[e.paidBy]+';font-weight:700"&gt;'+e.paidBy+'&lt;/span&gt; paid - '+sl+(e.settled?' &lt;span style="font-size:10px;font-weight:700;color:#16a34a"&gt;SETTLED&lt;/span&gt;':'')+'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="font-size:11px;color:#d090b0"&gt;'+da+' divided by '+n+' = '+fmtS(sgd/n)+' each&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="font-weight:900;color:'+(e.settled?"#bbb":"#e8437a")+';font-size:14px;white-space:nowrap"&gt;'+da+'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;button class="delbtn" onclick="delExp('+e.id+')"&gt;X&lt;/button&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;/div&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).join("");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>var bal={};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>MEMBERS.forEach(function(m){bal[m]=0;});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>unsettled.forEach(function(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var sgd=toSGD(e.amount,e.currency);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(e.splitWith==="all"){var sh=sgd/3;MEMBERS.forEach(function(m){bal[m]+=m===e.paidBy?sgd-sh:-sh;});}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else{bal[e.paidBy]+=sgd/2;bal[e.splitWith]-=sgd/2;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("bal-list").innerHTML=MEMBERS.map(function(m){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return '&lt;div class="card srow"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div class="dot" style="background:'+COLORS[m]+'"&gt;&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div style="flex:1;font-weight:700;color:#5a0a2e"&gt;'+m+'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div style="font-weight:900;font-size:16px;color:'+(bal[m]&gt;=0?"#16a34a":"#dc2626")+'"&gt;'+(bal[m]&gt;=0?"+":"")+fmtS(bal[m])+'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div style="font-size:11px;color:#c0507a"&gt;'+(bal[m]&gt;=0?"gets back":"owes")+'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>var b2=Object.assign({},bal),txns=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(var i=0;i&lt;10;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var mC=Object.entries(b2).sort(function(a,b){return b[1]-a[1];})[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var mD=Object.entries(b2).sort(function(a,b){return a[1]-b[1];})[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(Math.abs(mC[1])&lt;0.01||Math.abs(mD[1])&lt;0.01) break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var a=Math.min(mC[1],-mD[1]); if(a&lt;0.01) break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>txns.push({from:mD[0],to:mC[0],sgd:a}); b2[mC[0]]-=a; b2[mD[0]]+=a;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("txn-list").innerHTML=txns.length===0?'&lt;div class="empty"&gt;All settled up!&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:txns.map(function(t){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return '&lt;div class="card"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;span style="font-weight:900;color:'+COLORS[t.from]+'"&gt;'+t.from+'&lt;/span&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;span style="color:#c0507a;font-size:13px"&gt;pays&lt;/span&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;span style="font-weight:900;color:'+COLORS[t.to]+'"&gt;'+t.to+'&lt;/span&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="margin-top:6px;display:flex;gap:12px;align-items:center"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;span style="font-weight:900;font-size:20px;color:#e8437a"&gt;'+fmtS(t.sgd)+'&lt;/span&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;span style="color:#c0507a;font-size:13px"&gt;= '+fmtJ(t.sgd*rate)+'&lt;/span&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;/div&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>var byC={};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>expenses.forEach(function(e){byC[e.category]=(byC[e.category]||0)+toSGD(e.amount,e.currency);});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("cat-list").innerHTML=Object.entries(byC).length===0?'&lt;div class="empty"&gt;No expenses yet!&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:Object.entries(byC).sort(function(a,b){return b[1]-a[1];}).map(function(entry){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var cat=entry[0],sgd=entry[1];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return '&lt;div class="card"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="display:flex;justify-content:space-between;margin-bottom:6px"&gt;&lt;span style="font-weight:700"&gt;'+cat+'&lt;/span&gt;&lt;span style="font-weight:900;color:#e8437a"&gt;'+fmtS(sgd)+'&lt;/span&gt;&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div class="bar-bg"&gt;&lt;div class="bar" style="width:'+(totalSGD?sgd/totalSGD*100:0)+'%"&gt;&lt;/div&gt;&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;div style="font-size:11px;color:#c0507a;margin-top:4px"&gt;'+(totalSGD?(sgd/totalSGD*100).toFixed(1):0)+'% - '+fmtJ(sgd*rate)+'&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("per-list").innerHTML=MEMBERS.map(function(m){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var paid=expenses.filter(function(e){return e.paidBy===m;}).reduce(function(s,e){return s+toSGD(e.amount,e.currency);},0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return '&lt;div class="card"&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div style="display:flex;justify-content:space-between;margin-bottom:6px"&gt;&lt;span style="font-weight:700;color:'+COLORS[m]+'"&gt;'+m+'&lt;/span&gt;&lt;span style="font-weight:900;color:#e8437a"&gt;'+fmtS(paid)+'&lt;/span&gt;&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div class="bar-bg"&gt;&lt;div class="bar" style="width:'+(totalSGD?paid/totalSGD*100:0)+'%;background:'+COLORS[m]+'"&gt;&lt;/div&gt;&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div style="font-size:11px;color:#c0507a;margin-top:4px"&gt;'+(totalSGD?(paid/totalSGD*100).toFixed(1):0)+'% of total&lt;/div&gt;'+</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).join("");</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
 </body>
 </html>
